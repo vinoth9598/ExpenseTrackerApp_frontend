@@ -4,7 +4,7 @@ import React from 'react'
 function TransactionList({ transactions, fetchTransaction }) {
     const deleteTransaction = async(id)=>{
         await axios.delete(
-            `http://localhost:3001/api/transactions/${id}` 
+            `https://mern-expensive-tracker.onrender.com/api/transactions/${id}` 
         ) 
         fetchTransaction() ;
     } ;

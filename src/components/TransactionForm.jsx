@@ -20,19 +20,21 @@ function TransactionForm({fetchTransaction}) {
 
     const handleSubmit =async (e) =>{
         e.preventDefault() ;
-        await axios.post(
-            "http://localhost:3001/api/transactions" ,
-            
-            formData 
-        );
+        try{
+            await axios.post(
+                "https://mern-expensive-tracker.onrender.com/api/transactions" ,formData 
+            );
 
-        setFormData({
-            title:"",
-            amount:"",
-            type:"Income",
-            category:"",
-        });
-        fetchTransaction();
+            setFormData({
+                title:"",
+                amount:"",
+                type:"Income",
+                category:"",
+            });
+            fetchTransaction();
+        }catch(err){
+            console.log(err);
+        }
 
     }
   return (
@@ -50,7 +52,7 @@ function TransactionForm({fetchTransaction}) {
                 className='w-full border p-3 rounded-lg'
             />
             <input 
-                type='text'
+                type ="text"
                 name="amount"
                 placeholder='Amount'
                 value={formData.amount}

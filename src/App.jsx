@@ -12,7 +12,7 @@ function App() {
   const [transactions, setTransactions] = useState([]) ;
 
   const fetchTransaction = async() => {
-    const res = await axios.get("http://localhost:3001/api/transactions") ;
+    const res = await axios.get("https://mern-expensive-tracker.onrender.com/api/transactions") ;
     setTransactions(res.data);
     console.log(res.data);
   } ;
